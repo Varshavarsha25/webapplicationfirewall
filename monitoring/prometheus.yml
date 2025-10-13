@@ -1,0 +1,37 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  # WAF Backend metrics
+  - job_name: 'waf-backend'
+    static_configs:
+      - targets: ['waf-backend:3001']
+    metrics_path: '/metrics'
+    scrape_interval: 5s
+
+  # Redis metrics
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+
+  # PostgreSQL metrics (if using postgres)
+  - job_name: 'postgres'
+    static_configs:
+      - targets: ['postgres:5432']
+
+  # Nginx metrics
+  - job_name: 'nginx'
+    static_configs:
+      - targets: ['nginx-lb:80']
+
+  # Node.js application metrics
+  - job_name: 'node-app'
+    static_configs:
+      - targets: ['waf-backend:3001']
+    metrics_path: '/api/metrics'
+    scrape_interval: 10s

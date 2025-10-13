@@ -1,0 +1,43 @@
+{
+  "name": "waf-project",
+  "version": "1.0.0",
+  "description": "A complete Web Application Firewall (WAF) with admin dashboard",
+  "main": "index.js",
+  "scripts": {
+    "start": "node setup.js",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "server:dev": "cd server && npm run dev",
+    "client:dev": "cd client && npm start",
+    "setup": "node setup.js",
+    "build": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "cd server && npm test",
+    "test:client": "cd client && npm test",
+    "test:integration": "cd server && npm run test:integration",
+    "test:coverage": "cd server && npm run test:coverage",
+    "lint": "npm run lint:server && npm run lint:client",
+    "lint:server": "cd server && npm run lint",
+    "lint:client": "cd client && npm run lint",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "docker:monitoring": "docker-compose --profile monitoring up -d",
+    "clean": "rm -rf node_modules server/node_modules client/node_modules client/dist server/data server/logs"
+  },
+  "keywords": [
+    "waf",
+    "web-application-firewall",
+    "security",
+    "middleware",
+    "rate-limiting",
+    "sql-injection",
+    "xss-protection"
+  ],
+  "author": "Varsha",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
